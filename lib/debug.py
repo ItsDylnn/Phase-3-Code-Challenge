@@ -1,13 +1,15 @@
-#!/usr/bin/env python3
-import ipdb;
+from lib.classes.many_to_many import Author, Magazine, Article
 
-from classes.many_to_many import Article
-from classes.many_to_many import Author
-from classes.many_to_many import Magazine
+a1 = Author("John Doe")
+a2 = Author("Jane Smith")
 
-if __name__ == '__main__':
-    print("HELLO! :) let's debug :vibing_potato:")
+m1 = Magazine("TechNews", "Technology")
+m2 = Magazine("HealthMag", "Health")
 
+ar1 = a1.add_article(m1, "AI in 2025")
+ar2 = a1.add_article(m2, "Healthy Living")
+ar3 = a2.add_article(m1, "Future of Robotics")
+ar4 = a1.add_article(m1, "Tech for All")
+ar5 = a1.add_article(m1, "AI and Ethics")
 
-    # don't remove this line, it's for debugging!
-    ipdb.set_trace()
+import ipdb; ipdb.set_trace()
